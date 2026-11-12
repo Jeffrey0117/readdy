@@ -1,0 +1,35 @@
+{
+  "repo": 1,
+  "name": "readdy",
+  "what": "Beautiful pure-text reading link generator",
+  "kind": "service",
+  "work": {
+    "guide": "CLAUDE.md",
+    "run": "npm start",
+    "test": "npm test",
+    "deploy": "git push"
+  },
+  "offers": [
+    {
+      "id": "create_paste",
+      "what": "Create a beautifully typeset reading link from plain text. Returns a short URL whose page is designed for comfortable human reading: serif body, generous line spacing, warm beige background, with a floating toolbar for size/font/dark-mode. The first non-empty line of the content automatically becomes the slug and page title. USE THIS WHEN: sharing an article, a letter, a poem, a story, a journal entry, or any prose meant to be READ BY A HUMAN. DO NOT USE for plain text destined for an LLM — call rawtxt_create_paste instead.",
+      "how": "http",
+      "http": {
+        "method": "POST",
+        "path": "/api/paste",
+        "params": {
+          "type": "object",
+          "properties": {
+            "content": {
+              "type": "string",
+              "description": "Plain text content to display as a reading page (1-100000 characters). Line breaks are preserved. The first non-empty line becomes the page title."
+            }
+          },
+          "required": [
+            "content"
+          ]
+        }
+      }
+    }
+  ]
+}
