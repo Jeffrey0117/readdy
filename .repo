@@ -31,5 +31,9 @@
         }
       }
     }
-  ]
+  ],
+  "box": {
+    "node": "22",
+    "start": "node server.js"
+  }
 }
